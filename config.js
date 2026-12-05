@@ -33,4 +33,4 @@ const CONDITIONS = [
 const OTHER_CONCERN = "Not sure"; // the last option in the booking form's concern list
 
 // Booking backend (Google Apps Script web app)
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW9tWgdTthX1uYV4X5f3hGgf8cm0pI7ZQb8tI_iQF6jQqXtV09XJImJmTEUnQeOiBS9g/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqjfvwyghbH9IkED9f5D5zMt48HEtY9EMcd5ctNXBo1HmDm2cQV70JMz8KP4JCcJw/exec";
