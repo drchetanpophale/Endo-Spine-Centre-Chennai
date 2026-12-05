@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<title>Book Appointment | Endo Spine Centre, Chennai</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="site-header">
+		<a class="brand" href="index.html"><span>Endo Spine Centre<small>Chennai</small></span></a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+		<nav class="site-nav" id="site-nav">
+			<a href="index.html">Home</a>
+			<a href="index.html#conditions">Conditions</a>
+			<a href="index.html#about">About</a>
+			<a class="nav-call" href="#" data-call>Call clinic</a>
+			<a class="btn" href="booking.html">Book now</a>
+		</nav>
+	</header>
+
+	<main class="booking">
+		<section class="booking-intro">
+			<h1>Book your consultation</h1>
+			<p class="lead">Pick a day and time that suits you. The clinic will call to confirm your slot.</p>
+			<p class="fee-note">Registration fee: <span data-fee></span></p>
+			<div class="label-row">
+				<p class="label">Clinic hours</p>
+				<div class="icon-actions">
+					<a class="icon-link" href="#" data-call aria-label="Call the clinic" title="Call the clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+					<a class="icon-link" href="#" data-maps target="_blank" rel="noopener" aria-label="Get directions" title="Get directions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></a>
+				</div>
+			</div>
+			<ul class="hours" id="clinic-hours"></ul>
+		</section>
+
+		<section class="booking-form">
+			<form id="booking-form">
+				<div class="form-step">
+					<p class="step-title"><span>1</span>Your details</p>
+					<label><span class="required">Full name</span>
+						<input type="text" name="name" required autocomplete="name">
+					</label>
+					<label><span class="required">Phone number</span>
+						<span class="phone-field"><span>+91</span><input type="tel" name="phone" required autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{10}" title="Enter a 10-digit mobile number"></span>
+						<span class="field-hint">10-digit mobile number</span>
+					</label>
+					<label>Email (optional)
+						<input type="email" name="email" autocomplete="email" inputmode="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, like name@example.com">
+						<span class="field-error" role="alert" hidden>Please enter a valid email!</span>
+					</label>
+				</div>
+
+				<div class="form-step">
+					<p class="step-title"><span>2</span>Pick a slot</p>
+					<label><span class="required">Preferred date</span>
+						<input type="date" name="date" required>
+					</label>
+					<div class="quick-dates" role="group" aria-label="Quick date">
+						<button class="date-chip" type="button" data-offset="0" aria-pressed="false">Today</button>
+						<button class="date-chip" type="button" data-offset="1" aria-pressed="false">Tomorrow</button>
+					</div>
+					<div class="time-picker" id="time-picker" hidden>
+						<p class="field-label required">Preferred time</p>
+						<div id="slots" role="group" aria-label="Preferred time"></div>
+					</div>
+				</div>
+
+				<div class="form-step">
+					<p class="step-title"><span>3</span>Your concern <em>(optional)</em></p>
+					<select name="concern" aria-label="Concern" data-concerns autocomplete="off">
+						<option value="">Select a concern</option>
+					</select>
+					<textarea name="description" rows="4" aria-label="Describe your concern" placeholder="Briefly describe your symptoms, how long you have had them, and any previous treatment or scans."></textarea>
+				</div>
+
+				<button class="btn" type="submit">Book appointment</button>
+				<p class="form-error" role="alert" hidden>We could not send your request. Please try again in a moment.</p>
+			</form>
+
+			<div class="success" role="status" hidden>
+				<p class="label">Request received</p>
+				<h2>Tentative slot booked</h2>
+				<ul class="slot-details">
+					<li id="success-date"></li>
+					<li id="success-time"></li>
+				</ul>
+				<p id="success-summary"></p>
+				<div class="success-actions">
+					<a class="btn" href="#" data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call clinic</a>
+					<a class="btn btn-outline" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Back to home</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script src="config.js"></script>
+	<script src="content.js"></script>
+	<script src="menu.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
