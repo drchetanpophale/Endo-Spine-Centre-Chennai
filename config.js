@@ -11,8 +11,9 @@ const REGISTRATION_FEE = "₹750/-";
 
 // Opening hours. days: 0 = Sunday ... 6 = Saturday. open/close are 24-hour clock hours.
 // "label" is used on the booking page, "short" in the footer.
+
 const CLINIC_HOURS = [
-  { label: "Monday – Saturday", short: "Mon–Sat", days: [1, 2, 3, 4, 5, 6], open: 16, close: 21 },
+  { label: "Monday – Saturday", short: "Mon–Sat", days: [1, 2, 3, 4, 5, 6], open: 17, close: 20 },
   { label: "Sunday", short: "Sun", days: [0], open: 10, close: 13 },
 ];
 const SLOT_MINUTES = 15;
