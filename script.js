@@ -9,6 +9,7 @@ const phoneInput = form.elements.phone;
 const emailInput = form.elements.email;
 const emailError = form.querySelector(".field-error");
 const steps = [...form.querySelectorAll(".form-step")];
+const whatsappLinks = [...document.querySelectorAll("[data-whatsapp]")];
 const DEFAULT_ERROR = errorMessage.textContent;
 
 const stepDone = [
@@ -17,8 +18,19 @@ const stepDone = [
 	() => form.elements.concern.value || form.elements.description.value.trim(),
 ];
 
+// Keeps the WhatsApp links in sync with the date and time picked in the form.
+function updateWhatsapp() {
+	const picked = form.querySelector("input[name=time]:checked");
+	const href = whatsappUrl({
+		date: dateInput.value ? formatDate(dateInput.value) : "",
+		time: picked ? picked.value : "",
+	});
+	whatsappLinks.forEach((link) => { link.href = href; });
+}
+
 function updateSteps() {
 	steps.forEach((step, i) => step.classList.toggle("is-done", Boolean(stepDone[i]())));
+	updateWhatsapp();
 }
 
 phoneInput.addEventListener("input", () => {
@@ -209,6 +221,8 @@ form.addEventListener("submit", async (event) => {
 				time: data.time,
 				concern: data.concern || "",
 				description: data.description || "",
+				// Ready-made WhatsApp link the clinic can tap to confirm the slot with the patient.
+				whatsapp: confirmationUrl({ ...data, date: formatDate(data.date) }),
 			}),
 		});
 		const result = await response.json();

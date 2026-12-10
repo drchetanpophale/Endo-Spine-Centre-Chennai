@@ -11,6 +11,36 @@ document.querySelectorAll("[data-call]").forEach((link) => {
 	link.href = `tel:+${CLINIC_PHONE}`;
 });
 
+// WhatsApp chat with a ready-made message. Date and time stay blank unless the booking page fills them in.
+function whatsappUrl({ date = "", time = "" } = {}) {
+	const text =
+		`Hi Dr. Chetan,\n` +
+		`I would like to book an appointment.\n` +
+		`Date: ${date}\n` +
+		`Time: ${time}\n` +
+		`Thank you.`;
+	return `https://wa.me/${CLINIC_PHONE}?text=${encodeURIComponent(text)}`;
+}
+
+// Link for the clinic to message the patient once the slot is confirmed.
+// It is sent to the sheet with each booking request. Expects a 10-digit phone and a display-ready date.
+function confirmationUrl({ name, phone, date, time }) {
+	const text =
+		`Hi ${name.trim()},\n` +
+		`Your appointment with Dr. Chetan at Endo Spine Centre, Chennai has been confirmed.\n` +
+		`Date: ${date}\n` +
+		`Time: ${time}\n` +
+		`Location: ${CLINIC_MAPS_URL}\n` +
+		`Thank you.`;
+	return `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
+}
+
+document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+	link.href = whatsappUrl();
+	link.target = "_blank";
+	link.rel = "noopener";
+});
+
 document.querySelectorAll("a[data-maps]").forEach((link) => {
 	link.href = CLINIC_MAPS_URL;
 });
